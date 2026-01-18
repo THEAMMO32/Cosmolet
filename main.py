@@ -69,9 +69,17 @@ class Game:
                 Meteorite(random.randint(0, 800), 0)
             )
         
-        # Update and remove off-screen meteorites
+        # Update and check collisions for meteorites
         for meteorite in self.meteorites[:]:
             meteorite.update()
+            
+            # Check collision with spaceship
+            if meteorite.check_collision(self.spaceship):
+                self.spaceship.take_damage(10)
+                self.meteorites.remove(meteorite)
+                continue
+            
+            # Remove off-screen meteorites
             if meteorite.y > 600:
                 self.meteorites.remove(meteorite)
 
@@ -101,20 +109,20 @@ class Game:
         
         # Ship status
         hull_text = font.render(
-            f"Hull: {self.spaceship.hull_integrity}%", 
+            f"Hull: {int(self.spaceship.hull_integrity)}%", 
             True, (255, 255, 255)
         )
         self.screen.blit(hull_text, (10, 10))
         
         fuel_text = font.render(
-            f"Fuel: {self.spaceship.fuel}%", 
+            f"Fuel: {int(self.spaceship.fuel)}%", 
             True, (255, 255, 255)
         )
         self.screen.blit(fuel_text, (10, 35))
         
         # Mission resources
         oxygen_text = font.render(
-            f"O2: {self.mission.resources['oxygen']}%", 
+            f"O2: {int(self.mission.resources['oxygen'])}%", 
             True, (255, 255, 255)
         )
         self.screen.blit(oxygen_text, (10, 60))
