@@ -24,8 +24,8 @@ class SpaceShip:
         """
         self.x = x
         self.y = y
-        self.fuel = 100
-        self.hull_integrity = 100
+        self.fuel = 100.0
+        self.hull_integrity = 100.0
         self.speed = 0
         self.angle = 0
         self.projectiles = []
@@ -49,8 +49,9 @@ class SpaceShip:
             if 0 <= new_y <= 600:
                 self.y = new_y
             
-            self.fuel -= abs(dx) * 0.1 + abs(dy) * 0.1
-            self.fuel = max(0, self.fuel)
+            # Consume fuel based on movement
+            fuel_consumed = (abs(dx) * 0.1 + abs(dy) * 0.1)
+            self.fuel = max(0.0, self.fuel - fuel_consumed)
             
             self.speed = math.sqrt(dx**2 + dy**2)
 
@@ -92,8 +93,7 @@ class SpaceShip:
         Args:
             amount: Damage amount
         """
-        self.hull_integrity -= amount
-        self.hull_integrity = max(0, self.hull_integrity)
+        self.hull_integrity = max(0.0, self.hull_integrity - amount)
 
     def get_position(self):
         """Get current position.
